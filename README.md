@@ -23,6 +23,13 @@ Olist has no accounts payable data, so the cost side of the model is built from 
 
 Payroll and rent are flat because they don't move with sales volume. Ad spend and inventory are modeled as a percentage of revenue because in a real DTC business, both scale up and down with order volume. Every number here is stated plainly as an assumption, not dressed up as a measured result, and `scripts/opex_assumptions.py` generates this set so it stays consistent and reproducible.
 
+## Modeling Assumptions
+
+Two further simplifications sit underneath the forecast engine, made deliberately rather than by default:
+
+- **Cash-in is treated as equal to revenue.** The AR days analysis above found a worst-case median collection lag of 2 days (boleto). At weekly granularity, a 2-day lag inside a 7-day week doesn't meaningfully shift which week the cash lands in, so the baseline and rolling models book cash in the same week as the revenue. This is a stated simplification, not an oversight, and only holds because the measured lag is small. The AR slippage stress scenario exists specifically to test what happens when that assumption breaks.
+- **Starting cash balance is set at $416,972**, calculated as roughly 4 weeks of average weekly outflow. This is a seed assumption for the model to start from, not an observed cash position from any real company, since Olist doesn't provide a starting balance.
+
 ## How It Works
 
 The pipeline runs in three layers:
