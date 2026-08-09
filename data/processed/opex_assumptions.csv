@@ -1,0 +1,5 @@
+opex_line,basis,weekly_fixed_amount,pct_of_revenue
+payroll,fixed,35000.0,
+rent,fixed,3500.0,
+ad_spend,pct_of_revenue,,0.15
+inventory_po,pct_of_revenue,,0.12

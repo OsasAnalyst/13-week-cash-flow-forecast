@@ -1,0 +1,5 @@
+payment_type,ar_days,order_count
+boleto,2.0,19754
+credit_card,0.0,76738
+debit_card,0.0,1529
+voucher,0.0,5689

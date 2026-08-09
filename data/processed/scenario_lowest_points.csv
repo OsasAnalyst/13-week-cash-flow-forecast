@@ -1,0 +1,8 @@
+scenario,worst_gap_vs_baseline,week_of_worst_gap
+baseline,0.0,1
+worst_case_stddev,534864.9408260204,13
+best_case_stddev,-41143.45698661695,1
+ar_slippage,46378.71776742861,6
+vendor_collision,146095.07400000002,9
+ad_spend_surge,73047.53700000001,6
+whale_delay,19479.343200000003,10

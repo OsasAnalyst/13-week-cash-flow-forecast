@@ -1,0 +1,5 @@
+"payment_type";"order_count";"avg_ar_days";"median_ar_days";"min_ar_days";"max_ar_days"
+"boleto";19754;1.78;2.0;0;60
+"credit_card";76738;0.2;0.0;0;33
+"debit_card";1529;0.4;0.0;0;29
+"voucher";5689;0.37;0.0;0;12
