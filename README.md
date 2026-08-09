@@ -12,6 +12,17 @@ I used the Olist Brazilian e-commerce dataset as a real transactional proxy for 
 
 The core finding came out of the AR days analysis: median collection lag by payment type is 2 days for boleto and 0 days for credit card, debit card, and voucher. At weekly granularity, a 2-day lag doesn't move the needle much on its own, but it's the difference between assuming instant cash and actually measuring it. I used the median rather than the mean here because the underlying distributions are right-skewed, and one 188-day outlier in the raw data would have wrecked an average.
 
+## Opex Assumptions
+
+Olist has no accounts payable data, so the cost side of the model is built from documented, labeled assumptions rather than fabricated transactions. These are meant to represent a plausible DTC cost structure, not a real company's actuals:
+
+- **Payroll:** $35,000/week, fixed
+- **Rent:** $3,500/week, fixed
+- **Ad spend:** 15% of weekly revenue
+- **Inventory PO:** 12% of weekly revenue
+
+Payroll and rent are flat because they don't move with sales volume. Ad spend and inventory are modeled as a percentage of revenue because in a real DTC business, both scale up and down with order volume. Every number here is stated plainly as an assumption, not dressed up as a measured result, and `scripts/opex_assumptions.py` generates this set so it stays consistent and reproducible.
+
 ## How It Works
 
 The pipeline runs in three layers:
@@ -91,6 +102,7 @@ The tool produces two things each week: an updated 13-week cash position in `cas
 
 A few things I deliberately left out of this build rather than rushing:
 
+- **Replace opex assumptions with real AP data.** Payroll, rent, ad spend, and inventory PO are currently documented, labeled placeholders rather than actual accounts payable transactions, since the Olist dataset only covers the order and payment side. The next version would swap these for real AP data if this were applied to an actual business, which would also let opex vary week to week instead of sitting flat.
 - **Automate the weekly roll.** Right now the roll-forward (drop week 1, add week 14) is a manual step in Excel. The logic is already proven in `04_roll_forecast_week.py`, so the next version would trigger it on a schedule instead of by hand.
 - **Extend scenarios past week 13.** The stress scenarios currently apply to the static 13-week view only. Running them against the rolling 16-week baseline would show whether a shock's impact changes depending on where in the cycle it lands.
 - **Add a trend chart to the live tool.** A simple line chart of the 13-week cash balance on the Current View tab would make the weekly risk flag easier to read at a glance, especially for a non-finance stakeholder.
@@ -101,4 +113,3 @@ A few things I deliberately left out of this build rather than rushing:
 Osaretin Idiagbonmwen
 idiagbonmwenosaretin@gmail.com
 [LinkedIn](https://www.linkedin.com/in/osaretin-idiagbonmwen-33ab85339/)
-```
